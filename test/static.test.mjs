@@ -32,7 +32,7 @@ test("every generated file matches edition.json; hand edits belong at the source
 });
 
 test("the files this repository owns are not generated", () => {
-  for (const owned of ["README.md", "AGENTS.md", "sw.js", "canvas.html", "static/browser.js", "static/example.js", "scripts/serve.mjs", "scripts/resolve.mjs", "package.json"]) {
+  for (const owned of ["README.md", "AGENTS.md", "LICENSE", "NOTICE.md", "sw.js", "canvas.html", "static/browser.js", "static/example.js", "scripts/serve.mjs", "scripts/resolve.mjs", "package.json"]) {
     assert.ok(!(owned in edition.files), `${owned} is owned here, yet the export lists it`);
   }
 });

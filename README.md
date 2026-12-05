@@ -22,6 +22,10 @@ There is no request-time API. Without JavaScript, query-driven views show their 
 
 This edition ships the published parser releases named in `parser/index.json`. `/parser/latest.js` is a copy of the newest release at the time of the export.
 
+## License
+
+MIT ([LICENSE](LICENSE)). The fonts are under the SIL Open Font License; see [NOTICE.md](NOTICE.md).
+
 ## How it is made
 
 Most files are generated from the spw.quest worker in spwashi.com and listed in `edition.json`. The rest belong to this repository. `AGENTS.md` says which is which and how to export again.

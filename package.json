@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "description": "The static edition of spw.quest: a guide to Spw, an editor, learning panels, a specimen shelf, and published parser releases.",
+  "license": "MIT",
   "engines": {
     "node": ">=20"
   },

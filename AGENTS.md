@@ -7,7 +7,7 @@ Every page here is a file; script in the browser reads the query. Nothing to ins
 | Kind | Which | Where to change it |
 |---|---|---|
 | Generated | Every path listed in `edition.json` (pages, constant answers, parser releases, `static/engine.js`, `static/card-engine.js`, `static/examples.js`, `static/shell.js`) | In spwashi.com: the spw.quest worker or `workers/spw-quest/export-edition.mjs`. Then export again. `npm test` fails on a hand-edited generated file. `.gitattributes` marks these files generated, so diffs fold them. |
-| Owned | Everything else: `README.md`, `AGENTS.md`, `CLAUDE.md`, `package.json`, `sw.js`, `canvas.html`, `static/browser.js`, `static/example.js`, `scripts/`, `test/` | Here. The export never writes them. |
+| Owned | Everything else: `README.md`, `AGENTS.md`, `CLAUDE.md`, `LICENSE`, `NOTICE.md`, `package.json`, `sw.js`, `canvas.html`, `static/browser.js`, `static/example.js`, `scripts/`, `test/` | Here. The export never writes them. |
 
 ## Addresses
 
