@@ -28,4 +28,4 @@ MIT ([LICENSE](LICENSE)). The fonts are under the SIL Open Font License; see [NO
 
 ## How it is made
 
-Most files are generated from the spw.quest worker in spwashi.com and listed in `edition.json`. The rest belong to this repository. `AGENTS.md` says which is which and how to export again.
+Most files are generated from spw.quest's source in spwashi.com and listed in `edition.json`. The rest belong to this repository. `AGENTS.md` says which is which and how to export again.

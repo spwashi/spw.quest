@@ -6,7 +6,7 @@ Every page here is a file; script in the browser reads the query. Nothing to ins
 
 | Kind | Which | Where to change it |
 |---|---|---|
-| Generated | Every path listed in `edition.json` (pages, constant answers, parser releases, `static/engine.js`, `static/card-engine.js`, `static/examples.js`, `static/shell.js`) | In spwashi.com: the spw.quest worker or `workers/spw-quest/export-edition.mjs`. Then export again. `npm test` fails on a hand-edited generated file. `.gitattributes` marks these files generated, so diffs fold them. |
+| Generated | Every path listed in `edition.json` (pages, constant answers, parser releases, `static/engine.js`, `static/card-engine.js`, `static/examples.js`, `static/shell.js`) | In spwashi.com: spw.quest's source or `workers/spw-quest/export-edition.mjs`. Then export again. `npm test` fails on a hand-edited generated file. `.gitattributes` marks these files generated, so diffs fold them. |
 | Owned | Everything else: `README.md`, `AGENTS.md`, `CLAUDE.md`, `LICENSE`, `NOTICE.md`, `package.json`, `sw.js`, `canvas.html`, `static/browser.js`, `static/example.js`, `scripts/`, `test/` | Here. The export never writes them. |
 
 ## Addresses
@@ -23,7 +23,7 @@ Every page here is a file; script in the browser reads the query. Nothing to ins
 
 A query never picks a file. `static/browser.js` reads it on `/build`, `/learn`, `/read`, `/card` and `/canvas`; `static/example.js` reads `?example=` on the guide.
 
-## Refresh from the worker
+## Refresh from the source
 
 From a spwashi.com checkout:
 
@@ -61,7 +61,7 @@ Nothing is bumped by hand. When a rule changes, change `test/shell.test.mjs` wit
 
 ## Not carried yet
 
-The worker still answers these, and they are where the edition can grow:
+These still need a request-time answer, and they are where the edition can grow:
 
 - `/pivot?…`, `/physics?…`, `/specimens?…` show their default page here. To carry one, bundle its state and render functions into an engine (in the exporter's `ENTRIES`) and read the query in `static/browser.js`.
 - `/build` and `/` with JavaScript off post Read and Format to `/build`, which a file host refuses.

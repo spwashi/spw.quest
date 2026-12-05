@@ -80,7 +80,7 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
-    // Earlier shells, and the worker's own caches if this origin once ran it.
+    // Earlier shells, and older spw.quest caches this origin once kept.
     for (const name of await caches.keys()) {
       if (name.startsWith("spw-quest-") && name !== SHELL_CACHE && name !== PAGES_CACHE) await caches.delete(name);
     }

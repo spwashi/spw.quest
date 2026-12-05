@@ -107,7 +107,7 @@ test("install fails rather than keep a reader that does not match its pin", asyn
   await assert.rejects(sw.install(), /does not match the pin/);
 });
 
-test("activate clears earlier shells and the worker's caches, and keeps saved pages", async () => {
+test("activate clears earlier shells and any older spw.quest caches, and keeps saved pages", async () => {
   const sw = await shell({ existing: ["spw-quest-shell-v4", "spw-quest-pages-v4", "spw-quest-pages", "another-site"] });
   await sw.install();
   await sw.activate();

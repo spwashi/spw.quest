@@ -76,6 +76,17 @@ test("pages that read their query carry the adapter; the guide opens examples be
   assert.ok(guide.indexOf('src="/static/example.js"') < guide.indexOf("(function noteBoot"), "the example opens before the note boots");
 });
 
+test("every page but the framed card prefetches a room the reader rests on, and never prerenders", async () => {
+  for (const file of (await files()).filter((name) => name.endsWith(".html") && name !== "canvas.html")) {
+    const rules = (await read(file)).match(/<script type="speculationrules">([^<]*)<\/script>/);
+    if (file === "embed.html") { assert.equal(rules, null, file); continue; }
+    assert.ok(rules, `${file} has no speculation rules`);
+    const parsed = JSON.parse(rules[1]);
+    assert.deepEqual(Object.keys(parsed), ["prefetch"], `${file} speculates only by prefetch`);
+    assert.equal(parsed.prefetch[0].eagerness, "moderate", file);
+  }
+});
+
 test("the editor reconstructs a shared script and a changed slot without a request", () => {
   const state = buildFrom(new URLSearchParams({ script: "?tree[small]{leaves}", mode: "large" }));
   assert.equal(state.script, "?tree[large]{leaves}");
