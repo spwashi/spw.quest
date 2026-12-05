@@ -22,6 +22,12 @@ There is no request-time API. Without JavaScript, query-driven views show their 
 
 This edition ships the published parser releases named in `parser/index.json`. `/parser/latest.js` is a copy of the newest release at the time of the export.
 
+## Parser provenance
+
+Run `node scripts/parser-integrity.mjs` to check every published parser file against the workbench release manifest: byte count, SHA-256, SRI, aliases, the latest parser copy, and the installed reader pin. Add `--json` for machine-readable results, or `--workbench /path/to/spw-workbench` to compare a local checkout and see whether its changes are committed.
+
+The pinned reader and newest release can differ intentionally. A newer workbench commit does not change a published release; cut and review a new release before updating the edition.
+
 ## License
 
 MIT ([LICENSE](LICENSE)). The fonts are under the SIL Open Font License; see [NOTICE.md](NOTICE.md).
