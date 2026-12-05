@@ -45,7 +45,7 @@ Then run `npm test` here, and commit with the `source.revision` from `edition.js
 
 `sw.js` holds the rules; `static/shell.js` holds the data: the version (a digest of the shell's files), the offline page, the files kept at install, the pinned reader, and the immutable prefixes.
 
-- Pages and same-origin files are network first, then kept by address with the query and `.html` dropped.
+- Pages are network first, then kept with the query and `.html` dropped; a server error may use a kept page. Same-origin files keep their query as part of the address.
 - Faces, peer scripts and dated parser releases answer from the cache once kept.
 - Install fails if the pinned reader's bytes do not match the pin.
 

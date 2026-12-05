@@ -16,7 +16,9 @@ const ORIGIN = "https://spw.quest";
 class MemoryCache {
   entries = new Map();
   static key(request) {
-    return new URL(typeof request === "string" ? request : request.url, ORIGIN).href.replace(/[?#].*$/, "");
+    const url = new URL(typeof request === "string" ? request : request.url, ORIGIN);
+    url.hash = "";
+    return url.href;
   }
   async put(request, response) {
     this.entries.set(MemoryCache.key(request), { body: await response.arrayBuffer(), status: response.status, headers: [...response.headers] });
@@ -33,7 +35,7 @@ async function shell({ serve = null, existing = [] } = {}) {
   const stores = new Map(existing.map((name) => [name, new MemoryCache()]));
   const handlers = {};
   const messages = [];
-  const state = { online: true, fetched: [] };
+  const state = { online: true, fetched: [], extended: 0 };
   const caches = {
     async open(name) {
       if (!stores.has(name)) stores.set(name, new MemoryCache());
@@ -81,11 +83,15 @@ async function shell({ serve = null, existing = [] } = {}) {
     handlers[type]({ ...extra, waitUntil(promise) { done = promise; } });
     await done;
   };
-  const request = async (address, { navigate = false } = {}) => {
+  const request = async (address, { navigate = false, method = "GET" } = {}) => {
     const url = new URL(address, ORIGIN);
     let answer = null;
-    handlers.fetch({ request: { url: url.href, method: "GET", mode: navigate ? "navigate" : "cors", headers: new Headers() }, respondWith(promise) { answer = promise; } });
-    return answer ? await answer : "network";
+    const waits = [];
+    handlers.fetch({ request: { url: url.href, method, mode: navigate ? "navigate" : "cors", headers: new Headers() }, respondWith(promise) { answer = promise; }, waitUntil(promise) { state.extended += 1; waits.push(promise); } });
+    if (!answer) return "network";
+    const response = await answer;
+    await Promise.all(waits);
+    return response;
   };
   return { state, stores, messages, install: () => extend("install"), activate: () => extend("activate"), request, message: (data) => handlers.message({ data }), context };
 }
@@ -129,6 +135,28 @@ test("a page opened online opens again offline, whatever its query", async () =>
   assert.match(await asFile.text(), /<title>[^<]*learn/i, "/learn.html and /learn are one page");
 });
 
+test("a server error falls back to a kept page without caching the error", async () => {
+  let failing = false;
+  const sw = await shell({ serve: (url) => failing && url.pathname === "/learn" ? new Response("Unavailable", { status: 503 }) : null });
+  await sw.install();
+  assert.equal((await sw.request("/learn", { navigate: true })).status, 200);
+  failing = true;
+  const answer = await sw.request("/learn?word=lantern", { navigate: true });
+  assert.equal(answer.status, 200);
+  assert.match(await answer.text(), /<title>[^<]*learn/i);
+  assert.ok(sw.state.extended > 0, "cache writes extend the fetch event");
+});
+
+test("non-navigation query variants keep separate responses", async () => {
+  const sw = await shell({ serve: (url) => url.pathname === "/custom.json" ? new Response(url.search, { headers: { "Content-Type": "application/json" } }) : null });
+  await sw.install();
+  assert.equal(await (await sw.request("/custom.json?version=one")).text(), "?version=one");
+  assert.equal(await (await sw.request("/custom.json?version=two")).text(), "?version=two");
+  sw.state.online = false;
+  assert.equal(await (await sw.request("/custom.json?version=one")).text(), "?version=one");
+  assert.equal(await (await sw.request("/custom.json?version=two")).text(), "?version=two");
+});
+
 test("a page never opened falls back to the offline page", async () => {
   const sw = await shell();
   await sw.install();
@@ -155,6 +183,7 @@ test("a page's scripts opened online answer offline, and immutable files answer 
 test("other origins and other methods go to the network untouched", async () => {
   const sw = await shell();
   assert.equal(await sw.request("https://factshift.center/?spw=x", { navigate: true }), "network");
+  assert.equal(await sw.request("/build", { method: "POST" }), "network");
 });
 
 test("the reload offer's message moves a waiting shell in", async () => {

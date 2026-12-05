@@ -10,7 +10,7 @@
 // - A page is network first. A good answer is kept under its address, with the
 //   query and any .html dropped (a file host answers every query with the same
 //   file, and the page's own script reads the query), and served from there
-//   only when the network fails; a page never opened falls back to /offline.
+//   on a network failure or server error; a page never opened falls back to /offline.
 // - A same-origin file is network first too, and kept after a good answer, so a
 //   page opened online keeps its scripts offline. At an immutable address (the
 //   faces, peer scripts, dated parser releases) a kept file answers first.
@@ -98,27 +98,31 @@ async function offlinePage() {
     || new Response("spw.quest is offline, and this page was not saved.", { status: 503, headers: { "Content-Type": "text/plain; charset=UTF-8" } });
 }
 
-async function navigate(request, url) {
+async function navigate(request, url, writes) {
   const key = keyOf(url);
+  const saved = async () => {
+    const pages = await caches.open(PAGES_CACHE);
+    return (await pages.match(key, MATCH)) || (await caches.match(key, MATCH));
+  };
   try {
     const response = await fetch(request);
-    if (storable(response) && isHtml(response)) keep(PAGES_CACHE, key, response.clone());
+    if (response.status >= 500) return (await saved()) || response;
+    if (storable(response) && isHtml(response)) writes.push(keep(PAGES_CACHE, key, response.clone()));
     return response;
   } catch {
-    const pages = await caches.open(PAGES_CACHE);
-    return (await pages.match(key, MATCH)) || (await caches.match(key, MATCH)) || offlinePage();
+    return (await saved()) || offlinePage();
   }
 }
 
-async function shellFile(request, key) {
+async function shellFile(request, key, writes) {
   const hit = await caches.match(key, MATCH);
   if (hit) return hit;
   const response = await fetch(request);
-  if (storable(response)) keep(SHELL_CACHE, key, response.clone());
+  if (storable(response)) writes.push(keep(SHELL_CACHE, key, response.clone()));
   return response;
 }
 
-async function pinnedReader(request, key) {
+async function pinnedReader(request, key, writes) {
   const shell = await caches.open(SHELL_CACHE);
   const hit = await shell.match(key, MATCH);
   if (hit) return hit;
@@ -127,7 +131,7 @@ async function pinnedReader(request, key) {
   const bytes = await response.clone().arrayBuffer();
   const sha256 = await hexOf(bytes);
   if (bytes.byteLength === pinned.bytes && sha256 === pinned.sha256) {
-    keep(SHELL_CACHE, key, response.clone());
+    writes.push(keep(SHELL_CACHE, key, response.clone()));
     return response;
   }
   self.clients.matchAll().then((clients) => {
@@ -136,15 +140,17 @@ async function pinnedReader(request, key) {
   return response;
 }
 
-async function file(request, url) {
-  const key = keyOf(url);
+async function file(request, url, writes) {
+  // Assets with different queries are different requests; only page queries
+  // are omitted from keys because this edition renders them in the browser.
+  const key = `${url.origin}${url.pathname}${url.search}`;
   if (immutable.some((prefix) => url.pathname.startsWith(prefix))) {
     const hit = await caches.match(key, MATCH);
     if (hit) return hit;
   }
   try {
     const response = await fetch(request);
-    if (storable(response)) keep(PAGES_CACHE, key, response.clone());
+    if (storable(response)) writes.push(keep(PAGES_CACHE, key, response.clone()));
     return response;
   } catch (error) {
     const hit = await caches.match(key, MATCH);
@@ -161,12 +167,12 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  if (request.mode === "navigate") {
-    event.respondWith(navigate(request, url));
-    return;
-  }
+  const writes = [];
   const key = keyOf(url);
-  if (url.pathname === pinned.path) event.respondWith(pinnedReader(request, key));
-  else if (SHELL_KEYS.has(key)) event.respondWith(shellFile(request, key));
-  else event.respondWith(file(request, url));
+  const answer = request.mode === "navigate" ? navigate(request, url, writes)
+    : !url.search && url.pathname === pinned.path ? pinnedReader(request, key, writes)
+      : !url.search && SHELL_KEYS.has(key) ? shellFile(request, key, writes)
+        : file(request, url, writes);
+  event.respondWith(answer);
+  event.waitUntil(answer.then(() => Promise.all(writes)).catch(() => {}));
 });
