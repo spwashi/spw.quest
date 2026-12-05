@@ -1,0 +1,112 @@
+# Static edition
+
+The interactive editor and query-driven readings run in a browser. Dynamic plain-text routes such as /card.txt and /script.spw are not provided; use /card?line= and the editor's Download button.
+
+# spw.quest
+
+> Spw is a notation for a reading you can compare: a mark says what a word is doing, and a brace says which slot it fills. An answer written in Spw can be parsed, compared, and opened as a card or a canvas.
+
+An address and a line together, as in "spw.quest rpgwednesday<card>", ask for an answer written in Spw. The line names the subject and its <concept> names the kind of answer. An answer is plain Spw text, with no code fence and no sentence before it. A person setting up a repository wants [the recipe](https://spw.quest/init) instead.
+
+Containers ([], {}, (), <>) are independent boundaries, not a fixed template. word[mode]{body}(scene)<concept> is one shorthand; containers may stand alone (?["question"], (rehearsal), {a, b}), reorder ((live)stream{a, b}), nest (cut{[rough] ~> [locked]}), or lead with a mark (!ship{page}). Include only meaningful containers.
+
+- word: optional subject (or Persona@subject).
+- [mode]: stance, lens, or schema key.
+- {body}: parts inside (dot = one name, comma = company, semicolon = order, ~> = path).
+- (scene): where or when it stands.
+- <concept>: kind or outward channel.
+
+A mark goes right before a word, with no space after it:
+
+- ~ potential: Hold an open path without taking it yet.
+- ? wonder: Open a testable question or gate.
+- ! action: Commit a move so its consequence shows.
+- * value: Mark what carries concrete worth here.
+- . ground: Settle to the local baseline or path.
+- ^ ascension: Lift parts into one inspectable whole.
+- # vibration: Address or tag a structure across files.
+- @ perspective: Situate who is looking and from where.
+- & subject: Bind parallel streams onto one focus.
+- = configuration: Pin a named parameter or invariant.
+- % measure: Measure, weight, or compare across a scale.
+- $ substrate: Expose the medium: time, cost, memory, care.
+
+Quoted text takes double quotes. Four particles sit on the # plane and ~ aspect axis: #>name (deixis) points forward to a file or block, #:kind (case) classifies its layer or role, #!intent (mood) marks active intent or stance, and ~#aspect (aspect) marks deferred expectation or reading (~#expect: "...", ~#lens(comparison)).
+
+Unquoted words in brackets (^seed[Session], #[episode], ~[scene]) key structured schema frames with no spaces and field: "value" slots. Quoted text in brackets (^seed["porch notes"]) or scopes (^"section", ?["question?"]) holds free titles or prose without claiming a fixed template key. Perspective holders put @ after the name so the contents of that perspective follow (Persona@[mode]{...}, viewer@subject), while file-handle aliases declare @alias: ~"./file.spw#name". Top-level bindings use name = "value"; leading marks hug their word, joins between two lines (a ~ b, a ^ b, a @ b) take spaces, >>[date] tag — note opens a stream entry, and ~"./file.spw#name" cites another surface.
+
+A word<card> is the line with its [mode], {body} and (scene) filled in from what is known, then a seed card, and a seed card always names its schema template. Known templates on spwashi.com (Session, Wonder.Prompt, NewYear.Joy, Services.Offer, Folio.Order, Ask.Card, Costuming.Way) open directly into cards when pasted. ^seed[Session] has fields date, scene, turn, carry and revisit (unknown fields omitted). Asked garden<card>, this is an answer:
+
+    garden[weekly]{beds, compost, seedlings}(saturday)<card>
+    ^seed[Session]{
+      scene: "a shared plot, tended on Saturdays"
+      carry: "the beds planted last week"
+      revisit: "what survived the frost?"
+    }
+
+For a word you know nothing about, not knowing is the card. ^seed[Wonder.Prompt] has the fields question, tension, material, relay and revisit, and each says what would have to be found out:
+
+    nightmarket<card>
+    ^seed[Wonder.Prompt]{
+      question: "what is nightmarket, and who keeps it?"
+      tension: "the name is all that was given"
+      relay: "whoever named it"
+      revisit: "once a page says what it is"
+    }
+
+For a free-form heading instead of a template card, quote the title in brackets:
+
+    ^seed["porch notes"]{
+      #>opening
+      #:notes #!draft
+      ~#expect: "keep what changes when one slot turns"
+    }
+
+A word<question> is the question, what is expected, and the probe that would answer it:
+
+    ?["Will the seedlings survive a frost?"]{
+      ~#expect: "the covered bed holds and the open bed does not"
+      !probe{ "read both beds the morning after the first frost" }
+    }
+
+A word<change> says what happened, what changed, and how it was checked:
+
+    #[episode]{
+      ~[scene]{ the open bed lost its seedlings to a frost }
+      ![change]{ every bed is covered before dusk in November }
+      *[verify]{ all four beds came through the next frost }
+    }
+
+Any other <concept> is the line with its slots filled and one plain sentence:
+
+    garden[weekly]{beds, compost}(saturday)<plot>
+    *says = "a shared plot, tended on Saturdays"
+
+Facts about a word come from the Card address below, which lists what the site holds for it. When revising a line for meaning or logic, edit inside its word, [mode], {body}, or (scene) while keeping its marks and braces intact so the parse tree holds. Lines travel across peer surfaces: paste on spwashi.com (opens known seeds as cards or inspects AST at /tools/spw-parser/), lay out spatially on factshift.center (?spw= line, #spw64= script), or compose material specs on texture.website (/{material}.spw). On X an answer fits 280 characters and has no @ directly before a name, since that notifies the account; a # before a letter shows as a tag. A link to https://spw.quest/card?line= with the line percent-encoded unfurls as a link card.
+
+## Addresses
+
+Every address below answers with a page that reads with no script, except Canvas.
+
+- [Card](https://spw.quest/card.txt?line=rpgwednesday%3Ccard%3E): You hold a line and want what the site holds for its word before answering it, as text. line: one line, 200 characters. /card with the same line is a small page that unfurls as a link card, and spw.quest/ followed by the line itself answers the same. Example: line = rpgwednesday<card>.
+- [Pivot](https://spw.quest/pivot?line=home%5Bhook%5D%7Bsoftware.art%7D): You hold one line and want the lines one change away from it, grouped by the slot each turns. A turn that lands on a line a page already holds says which page, with a link to it. line: one line, 200 characters; past that it is cut and the page says so. In a browser, #turn-mode, #turn-body, #turn-subject, #turn-scope or #turn-projection scrolls to one slot; a fetch gets the whole page. Example: line = home[hook]{software.art}.
+- [Find](https://spw.quest/specimens?q=recipe%5B*%5D): You want every line on spwashi.com with some shape: the same word through other lenses, the same lens on other words. q: slots to match, with * for any value. About 250 KB raw (~34 KB gzipped): drawers preview up to 24 exemplars and search reads every line. Example: q = recipe[*].
+- [Compare](https://spw.quest/specimens?a=h-capsule&b=h-induct_join): You hold two shelf lines and want the slots they share and the slot where they part. a, b: shelf ids, as Find prints them. About 250 KB raw (~34 KB gzipped): drawers preview up to 24 exemplars and search reads every line. Example: a = h-capsule, b = h-induct_join.
+- [Take apart](https://spw.quest/build?script=~door%5Bajar%5D%7Bhinge%7D): You hold a file, or a line among others, and want what a tool reads from it and each slot's alternatives from the file's own lines. script: up to 1800 characters in an address. line: which of its lines to take apart, counted from 1. Example: script = ~door[ajar]{hinge}.
+- [Read a file](https://spw.quest/?example=record): You want a whole example of a kind of file (a log, a catalog record, a question with its probe) and what a tool reads from it. example: notebook, record, vocabulary, question, script, revision, persona, calibration, perspectives, theorem, aporia, fluency, loops, gradient, debate, handoff, syntax, headings, perform, numbers, concurrency, outline, recurrence, laws, pantry, pipeline, review, records, surfaces, primitives, algorithms, role, levels, onboarding, cinema, checkin, texting, decision, gathering, incident, critique, negotiation, charter, synthesis, table, lights, hearth or year. at: a name in the file, to land on its line. Example: example = record.
+- [Check a line](https://spw.quest/read?step=act&line=~door): You are learning one mark and want a single line checked against that panel's rule. step: write, act, hold, name, point, ask or grow. line: up to 400 characters. Example: step = act, line = ~door.
+- [At rest](https://spw.quest/physics?line=home%5Bhook%5D%7Bsoftware.art%7D): You want a line drawn as bodies at rest, with the laws that placed them. line: one line. Example: line = home[hook]{software.art}.
+- [Canvas](https://spw.quest/canvas?line=home%5Bhook%5D%7Bsoftware.art%7D): You want a person to see a line laid out as a force-directed canvas on factshift.center. It draws with scripts, so a reader without them gets only its chrome: use Pivot to read the line. line: up to 400 characters, or s: a shelf id. Answers with a redirect to factshift.center. Example: line = home[hook]{software.art}.
+
+## Reference
+
+- [Marks and braces](https://spw.quest/#operators): each mark and brace pair, what it reads as, and what the runtime does with it.
+- [Constructs](https://spw.quest/constructs): the shapes a line takes, each with a pressed example.
+- [specimens.json](https://spw.quest/specimens.json): every specimen on the shelf, its line, where it comes from and its note, in one file.
+- [Dated parser builds](https://spw.quest/parser/): the parser as a file to load on your own page.
+
+## Optional
+
+- [Initialize a repository](https://spw.quest/init): the recipe for mounting Spw Workbench, for an agent asked to set one up.
+- [quest.json](https://spw.quest/quest.json): that recipe's facts as data.
+- [Every example file](https://spw.quest/llms-full.txt): this index, then each file whole.

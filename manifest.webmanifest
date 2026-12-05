@@ -1,0 +1,69 @@
+{
+  "id": "/",
+  "name": "spw.quest",
+  "short_name": "spw.quest",
+  "description": "Spw as a tool in your pocket: write a line and see what it reads as, keep a note, and get your walk through the guide back as Spw. Lines go to factshift.center to be laid out.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "launch_handler": {
+    "client_mode": [
+      "navigate-existing",
+      "auto"
+    ]
+  },
+  "categories": [
+    "education",
+    "productivity",
+    "utilities"
+  ],
+  "background_color": "#eee9dd",
+  "theme_color": "#1b5c5d",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/icons/quest-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/quest-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/quest-mask-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Your walk, in Spw",
+      "short_name": "Walk",
+      "url": "/#walk",
+      "description": "The guide's rooms you have opened, written as Spw."
+    },
+    {
+      "name": "Build a line",
+      "short_name": "Build",
+      "url": "/build",
+      "description": "Write one line and take it apart, slot by slot."
+    },
+    {
+      "name": "Learn a mark at a time",
+      "short_name": "Learn",
+      "url": "/learn",
+      "description": "Seven panels, one line each."
+    },
+    {
+      "name": "The shelf of lines",
+      "short_name": "Shelf",
+      "url": "/specimens",
+      "description": "Lines from spwashi.com, found by slot."
+    }
+  ]
+}

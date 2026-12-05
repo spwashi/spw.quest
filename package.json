@@ -1,0 +1,13 @@
+{
+  "name": "spw.quest",
+  "private": true,
+  "type": "module",
+  "description": "The static edition of spw.quest: a guide to Spw, an editor, learning panels, a specimen shelf, and published parser releases.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}
