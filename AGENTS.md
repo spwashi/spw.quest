@@ -6,7 +6,7 @@ Every page here is a file; script in the browser reads the query. Nothing to ins
 
 | Kind | Which | Where to change it |
 |---|---|---|
-| Generated | Every path listed in `edition.json` (pages, constant answers, parser releases, `static/engine.js`, `static/card-engine.js`, `static/examples.js`, `static/shell.js`) | In spwashi.com: the spw.quest worker or `workers/spw-quest/export-edition.mjs`. Then export again. `npm test` fails on a hand-edited generated file. |
+| Generated | Every path listed in `edition.json` (pages, constant answers, parser releases, `static/engine.js`, `static/card-engine.js`, `static/examples.js`, `static/shell.js`) | In spwashi.com: the spw.quest worker or `workers/spw-quest/export-edition.mjs`. Then export again. `npm test` fails on a hand-edited generated file. `.gitattributes` marks these files generated, so diffs fold them. |
 | Owned | Everything else: `README.md`, `AGENTS.md`, `CLAUDE.md`, `package.json`, `sw.js`, `canvas.html`, `static/browser.js`, `static/example.js`, `scripts/`, `test/` | Here. The export never writes them. |
 
 ## Addresses
@@ -39,6 +39,7 @@ Then run `npm test` here, and commit with the `source.revision` from `edition.js
 - `npm test`: generated files against `edition.json`, every root-relative link, the adapter, the engine, and `sw.js` run in a sandbox (install, pin refusal, cache cleanup, offline answers).
 - `npm run serve` serves at `http://127.0.0.1:8000/`. For the shell: open `/`, `/learn`, `/build`, then stop the server. Those pages reopen with any query, and a page you never opened shows `/offline`. To see the reload offer, append a comment to `static/shell.js` and reload `/`, then restore the file.
 - Run `node --check` on any JS you touched.
+- CI (`.github/workflows/test.yml`) runs `npm test` on every push to `main` and every pull request.
 
 ## The shell (the installed app)
 

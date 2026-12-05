@@ -2,6 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildFrom, buildSurface, formatScript, focusLines, stepSurface, STEPS } from "../static/engine.js";
@@ -33,6 +35,15 @@ test("the files this repository owns are not generated", () => {
   for (const owned of ["README.md", "AGENTS.md", "sw.js", "canvas.html", "static/browser.js", "static/example.js", "scripts/serve.mjs", "scripts/resolve.mjs", "package.json"]) {
     assert.ok(!(owned in edition.files), `${owned} is owned here, yet the export lists it`);
   }
+});
+
+test(".gitattributes marks exactly the generated files as generated", { skip: !existsSync(path.join(root, ".git")) && "not a git checkout" }, async () => {
+  const owned = (await files()).filter((file) => !(file in edition.files) && file !== "edition.json");
+  const generated = (list) => new Set(execFileSync("git", ["check-attr", "linguist-generated", "--", ...list], { cwd: root, encoding: "utf8" })
+    .split("\n").filter((line) => line.endsWith(": set")).map((line) => line.slice(0, line.indexOf(": linguist-generated"))));
+  const marked = generated([...Object.keys(edition.files), "edition.json"]);
+  assert.deepEqual([...Object.keys(edition.files), "edition.json"].filter((file) => !marked.has(file)), [], "a generated file is not marked");
+  assert.deepEqual([...generated(owned)], [], "a file this repository owns is marked generated");
 });
 
 test("each room and reading panel answers at its address", async () => {

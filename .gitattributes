@@ -1,0 +1,31 @@
+# Files the export writes (edition.json lists each one) keep the worker's bytes.
+# GitHub folds them in diffs and leaves them out of the language count, and
+# whitespace checks apply to the files this repository owns.
+# test/static.test.mjs keeps this list equal to edition.json.
+*.html                  linguist-generated -whitespace
+canvas.html             !linguist-generated !whitespace
+edition.json            linguist-generated
+manifest.webmanifest    linguist-generated
+robots.txt              linguist-generated
+sitemap.xml             linguist-generated
+llms.txt                linguist-generated
+llms-full.txt           linguist-generated
+init                    linguist-generated
+init.md                 linguist-generated
+git.txt                 linguist-generated
+git.md                  linguist-generated
+quest.json              linguist-generated
+prompts.json            linguist-generated
+specimens.json          linguist-generated
+arcs/index.json         linguist-generated
+parser.js               linguist-generated -diff
+parser/index.json       linguist-generated
+parser/latest.js        linguist-generated -diff
+parser/*/**             linguist-generated -diff
+fonts/**                linguist-generated
+icons/**                linguist-generated
+peer/**                 linguist-generated -diff
+static/engine.js        linguist-generated -diff
+static/card-engine.js   linguist-generated -diff
+static/examples.js      linguist-generated -diff
+static/shell.js         linguist-generated

@@ -1,0 +1,29 @@
+name: Test
+
+# The edition's own check (npm test): the generated files against edition.json,
+# every root-relative link, the adapter, the engine, and sw.js in a sandbox.
+# Nothing to install: the tests use Node's built-ins only.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: npm test
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
