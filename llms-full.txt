@@ -4,38 +4,70 @@ The interactive editor and query-driven readings run in a browser. Dynamic plain
 
 # spw.quest
 
-> Spw is a notation for a reading you can compare: a mark says what a word is doing, and a brace says which slot it fills. An answer written in Spw can be parsed, compared, and opened as a card or a canvas.
+> Spw is a notation for readings you can compare: a brace says which slot a word fills, and a mark the force it carries. A line can be parsed, turned one slot at a time, and opened as a card or a canvas.
 
-An address and a line together, as in "spw.quest rpgwednesday<card>", ask for an answer written in Spw. The line names the subject and its <concept> names the kind of answer. An answer is plain Spw text, with no code fence and no sentence before it. A person setting up a repository wants [the recipe](https://spw.quest/init) instead.
+An address and a line together, as in "spw.quest rpgwednesday<card>", ask for an answer written in Spw: the line names a subject, and its <concept> names the kind of answer. An answer is plain Spw text, with no code fence and no sentence before it.
 
-Containers ([], {}, (), <>) are independent boundaries, not a fixed template. word[mode]{body}(scene)<concept> is one shorthand; containers may stand alone (?["question"], (rehearsal), {a, b}), reorder ((live)stream{a, b}), nest (cut{[rough] ~> [locked]}), or lead with a mark (!ship{page}). Include only meaningful containers.
+A line is a word and the slots around it. Each slot answers one question, and a slot with no answer is left out:
 
-- word: optional subject (or Persona@subject).
-- [mode]: stance, lens, or schema key.
-- {body}: parts inside (dot = one name, comma = company, semicolon = order, ~> = path).
-- (scene): where or when it stands.
-- <concept>: kind or outward channel.
+- word: what is it about?
+- [mode]: through what lens or key?
+- {body}: what lives inside, and how held? Commas hold parts together, semicolons in order, dots as one name, ~> as a path.
+- (scene): where or when does it stand?
+- <concept>: what kind, or where toward?
 
-A mark goes right before a word, with no space after it:
+Slots stand alone ((rehearsal), {a, b}), reorder ((live)stream{a, b}), and nest (cut{[rough] ~> [locked]}). Because every reading fills the same slots, two readings of one thing lie side by side, and the slot that differs names the difference. Here one part turned and nothing else moved:
 
-- ~ potential: Hold an open path without taking it yet.
-- ? wonder: Open a testable question or gate.
-- ! action: Commit a move so its consequence shows.
-- * value: Mark what carries concrete worth here.
-- . ground: Settle to the local baseline or path.
-- ^ ascension: Lift parts into one inspectable whole.
-- # vibration: Address or tag a structure across files.
-- @ perspective: Situate who is looking and from where.
-- & subject: Bind parallel streams onto one focus.
-- = configuration: Pin a named parameter or invariant.
-- % measure: Measure, weight, or compare across a scale.
-- $ substrate: Expose the medium: time, cost, memory, care.
+    garden[weekly]{beds, compost}(saturday)<plot>
+    garden[weekly]{beds, seedlings}(saturday)<plot>
 
-Quoted text takes double quotes. Four particles sit on the # plane and ~ aspect axis: #>name (deixis) points forward to a file or block, #:kind (case) classifies its layer or role, #!intent (mood) marks active intent or stance, and ~#aspect (aspect) marks deferred expectation or reading (~#expect: "...", ~#lens(comparison)).
+A mark goes right before a word, with no space, and gives the word its force. Each has a plain word, and a picture in parentheses that anchors a line asked for as an image or a scene:
 
-Unquoted words in brackets (^seed[Session], #[episode], ~[scene]) key structured schema frames with no spaces and field: "value" slots. Quoted text in brackets (^seed["porch notes"]) or scopes (^"section", ?["question?"]) holds free titles or prose without claiming a fixed template key. Perspective holders put @ after the name so the contents of that perspective follow (Persona@[mode]{...}, viewer@subject), while file-handle aliases declare @alias: ~"./file.spw#name". Top-level bindings use name = "value"; leading marks hug their word, joins between two lines (a ~ b, a ^ b, a @ b) take spaces, >>[date] tag — note opens a stream entry, and ~"./file.spw#name" cites another surface.
+- ~ potential, held open (latent wave): Hold an open path without taking it yet.
+- ? wonder, asked (open aperture): Open a testable question or gate.
+- ! action, done (kinetic impulse): Commit a move so its consequence shows.
+- * value, worth (precipitated mass): Mark what carries concrete worth here.
+- . ground, grounded (noble baseline): Settle to the local baseline or path.
+- ^ ascension, lifted whole (vertical synthesis): Lift parts into one inspectable whole.
+- # vibration, named (harmonic address): Address or tag a structure across files.
+- @ perspective, seen by someone (observer origin): Situate who is looking and from where.
+- & subject, bound together (covalent bond): Bind parallel streams onto one focus.
+- = configuration, set (fixed coordinate): Pin a named parameter or invariant. name = "value" binds a name other lines read.
+- % measure, measured (scalar gradient): Measure, weight, or compare across a scale.
+- $ substrate, cost (carrier medium): Expose the medium: time, cost, memory, care.
 
-A word<card> is the line with its [mode], {body} and (scene) filled in from what is known, then a seed card, and a seed card always names its schema template. Known templates on spwashi.com (Session, Wonder.Prompt, NewYear.Joy, Services.Offer, Folio.Order, Ask.Card, Costuming.Way) open directly into cards when pasted. ^seed[Session] has fields date, scene, turn, carry and revisit (unknown fields omitted). Asked garden<card>, this is an answer:
+Some marks read well together:
+
+- #>porch ~"./notes.spw#porch": #> gives a line an address, and ~ before a quoted path cites it from another file.
+- oak{ *shade, $water }: * and $ in one body: what a part is worth, and what it costs.
+- groove{ =tempo, %swing }: = pins what is set, and % what is measured against it.
+- ?(cue) ~> ![act] ~> %measure ~> *(receipt) ~> .return: An inquiry as stations: asked, done, measured, kept, grounded.
+
+Four particles mark a line's place: #>name (deixis) points to a file or block, #:kind (case) classes its layer, #!intent (mood) marks its stance, and ~#aspect (aspect) holds an expectation (~#expect: "..."). Unquoted words in brackets key a schema frame with field: "value" slots (^seed[Session], #[episode]); quoted text holds a free title (^seed["porch notes"], ?["a question?"]). A join between two lines takes spaces (a ~ b), and >>[date] kind — note opens a stream entry.
+
+A conversation is readings side by side. Perspective puts @ after the speaker (Persona@[mode]{...}), so every speaker fills the same slots and the crux is the slot where they part. Here the parts and the scene agree, so the disagreement is the stance:
+
+    ana@[productive]{focus, quiet}(home)<remote_work>
+    ben@[isolating]{focus, quiet}(home)<remote_work>
+    ?["is the quiet chosen or imposed?"]{
+      !probe{ "ask each which week they would repeat" }
+    }
+
+An argument is a path, so a reply can question one link of it and leave the rest standing:
+
+    remote_work{hallway_talk ~> mentoring ~> growth}<claim>
+    ?["does less mentoring slow growth?"]{
+      !probe{ "compare how fast remote and office juniors are promoted" }
+    }
+
+A reply often supplies what a line leaves out: a cost beside a worth, a probe under a question, a measure against a setting. A thread keeps each speaker's own words in {body}, names each stance in [mode], and adds a line only for a reading that is new (https://spw.quest/files/debate.spw repairs one). A post, like any <concept> without a form of its own, is the line from the post's own words and one plain sentence:
+
+    tomatoes[planted]{seedlings, frost}(tonight)<post>
+    *says = "planted today, and a frost is due"
+
+On X a reply fits 280 characters. An @ after a name notifies no one, an @ before one notifies that account, and a # before a letter shows as a tag. A link to https://spw.quest/card?line= with the line percent-encoded counts as 23 characters and unfurls as a card.
+
+A word<card> is the line with its slots filled from what is known, then a seed card that names its template. Templates spwashi.com opens as cards: Session, Wonder.Prompt, NewYear.Joy, Services.Offer, Folio.Order, Ask.Card, Costuming.Way. ^seed[Session] takes date, scene, turn, carry and revisit, and a field with nothing known is left out:
 
     garden[weekly]{beds, compost, seedlings}(saturday)<card>
     ^seed[Session]{
@@ -44,7 +76,7 @@ A word<card> is the line with its [mode], {body} and (scene) filled in from what
       revisit: "what survived the frost?"
     }
 
-For a word you know nothing about, not knowing is the card. ^seed[Wonder.Prompt] has the fields question, tension, material, relay and revisit, and each says what would have to be found out:
+For a word with nothing known, not knowing is the card. ^seed[Wonder.Prompt] takes question, tension, material, relay and revisit, each saying what is still to find out:
 
     nightmarket<card>
     ^seed[Wonder.Prompt]{
@@ -52,14 +84,6 @@ For a word you know nothing about, not knowing is the card. ^seed[Wonder.Prompt]
       tension: "the name is all that was given"
       relay: "whoever named it"
       revisit: "once a page says what it is"
-    }
-
-For a free-form heading instead of a template card, quote the title in brackets:
-
-    ^seed["porch notes"]{
-      #>opening
-      #:notes #!draft
-      ~#expect: "keep what changes when one slot turns"
     }
 
 A word<question> is the question, what is expected, and the probe that would answer it:
@@ -77,32 +101,27 @@ A word<change> says what happened, what changed, and how it was checked:
       *[verify]{ all four beds came through the next frost }
     }
 
-Any other <concept> is the line with its slots filled and one plain sentence:
-
-    garden[weekly]{beds, compost}(saturday)<plot>
-    *says = "a shared plot, tended on Saturdays"
-
-Facts about a word come from the Card address below, which lists what the site holds for it. When revising a line for meaning or logic, edit inside its word, [mode], {body}, or (scene) while keeping its marks and braces intact so the parse tree holds. Lines travel across peer surfaces: paste on spwashi.com (opens known seeds as cards or inspects AST at /tools/spw-parser/), lay out spatially on factshift.center (?spw= line, #spw64= script), or compose material specs on texture.website (/{material}.spw). On X an answer fits 280 characters and has no @ directly before a name, since that notifies the account; a # before a letter shows as a tag. A link to https://spw.quest/card?line= with the line percent-encoded unfurls as a link card.
+Facts about a word come from the Card address below. A revision edits inside a slot and keeps the marks and braces, so the parse holds. Lines travel: pasted on spwashi.com they open as cards, on factshift.center they lay out as a canvas (?spw= line, #spw64= script), and on texture.website they compose materials (/{material}.spw).
 
 ## Addresses
 
-Every address below answers with a page that reads with no script, except Canvas.
+Each address answers a fetch with text, or a page that reads with no script; At rest and Canvas draw for a person.
 
-- [Card](https://spw.quest/card.txt?line=rpgwednesday%3Ccard%3E): You hold a line and want what the site holds for its word before answering it, as text. line: one line, 200 characters. /card with the same line is a small page that unfurls as a link card, and spw.quest/ followed by the line itself answers the same. Example: line = rpgwednesday<card>.
-- [Pivot](https://spw.quest/pivot?line=home%5Bhook%5D%7Bsoftware.art%7D): You hold one line and want the lines one change away from it, grouped by the slot each turns. A turn that lands on a line a page already holds says which page, with a link to it. line: one line, 200 characters; past that it is cut and the page says so. In a browser, #turn-mode, #turn-body, #turn-subject, #turn-scope or #turn-projection scrolls to one slot; a fetch gets the whole page. Example: line = home[hook]{software.art}.
-- [Find](https://spw.quest/specimens?q=recipe%5B*%5D): You want every line on spwashi.com with some shape: the same word through other lenses, the same lens on other words. q: slots to match, with * for any value. About 250 KB raw (~34 KB gzipped): drawers preview up to 24 exemplars and search reads every line. Example: q = recipe[*].
-- [Compare](https://spw.quest/specimens?a=h-capsule&b=h-induct_join): You hold two shelf lines and want the slots they share and the slot where they part. a, b: shelf ids, as Find prints them. About 250 KB raw (~34 KB gzipped): drawers preview up to 24 exemplars and search reads every line. Example: a = h-capsule, b = h-induct_join.
-- [Take apart](https://spw.quest/build?script=~door%5Bajar%5D%7Bhinge%7D): You hold a file, or a line among others, and want what a tool reads from it and each slot's alternatives from the file's own lines. script: up to 1800 characters in an address. line: which of its lines to take apart, counted from 1. Example: script = ~door[ajar]{hinge}.
-- [Read a file](https://spw.quest/?example=record): You want a whole example of a kind of file (a log, a catalog record, a question with its probe) and what a tool reads from it. example: notebook, record, vocabulary, question, script, revision, persona, calibration, perspectives, theorem, aporia, fluency, loops, gradient, debate, handoff, syntax, headings, perform, numbers, concurrency, outline, recurrence, laws, pantry, pipeline, review, records, surfaces, primitives, algorithms, role, levels, onboarding, cinema, checkin, texting, decision, gathering, incident, critique, negotiation, charter, synthesis, table, lights, hearth or year. at: a name in the file, to land on its line. Example: example = record.
-- [Check a line](https://spw.quest/read?step=act&line=~door): You are learning one mark and want a single line checked against that panel's rule. step: write, act, hold, name, point, ask or grow. line: up to 400 characters. Example: step = act, line = ~door.
-- [At rest](https://spw.quest/physics?line=home%5Bhook%5D%7Bsoftware.art%7D): You want a line drawn as bodies at rest, with the laws that placed them. line: one line. Example: line = home[hook]{software.art}.
-- [Canvas](https://spw.quest/canvas?line=home%5Bhook%5D%7Bsoftware.art%7D): You want a person to see a line laid out as a force-directed canvas on factshift.center. It draws with scripts, so a reader without them gets only its chrome: use Pivot to read the line. line: up to 400 characters, or s: a shelf id. Answers with a redirect to factshift.center. Example: line = home[hook]{software.art}.
+- [Card](https://spw.quest/card.txt?line=rpgwednesday%3Ccard%3E): You hold a line and want what the site holds for its word before answering it. line: one line, 200 characters. /card unfurls it as a link card. Example: line = rpgwednesday<card>.
+- [Pivot](https://spw.quest/pivot.txt?line=home%5Bhook%5D%7Bsoftware.art%7D): You hold one line and want the lines one change away from it, grouped by the slot each turns. line: one line, 200 characters, or s: a shelf id. /pivot is the page. Example: line = home[hook]{software.art}.
+- [Find](https://spw.quest/specimens.txt?q=recipe%5B*%5D): You want the lines on spwashi.com with some shape: one word through other lenses, one lens on other words. q: slots to match, with * for any value. /specimens is the page. Example: q = recipe[*].
+- [Compare](https://spw.quest/specimens.txt?a=h-capsule&b=h-induct_join): You hold two shelf lines and want the slots they share and the slot where they part. a, b: shelf ids, as Find prints them. Example: a = h-capsule, b = h-induct_join.
+- [Take apart](https://spw.quest/build?script=~door%5Bajar%5D%7Bhinge%7D): You hold a file, or a line among others, and want what a tool reads from it and each slot's alternatives from the file's own lines. script: up to 1800 characters. line: which of its lines to take apart, counted from 1. Example: script = ~door[ajar]{hinge}.
+- [Read a file](https://spw.quest/files/record.spw): You want a whole example file: a log, a record, or a question with a probe. In place of record, a file's id, as https://spw.quest/forms/ lists them: debate, perspectives, question, record or kept-encounters. /?example=record reads it as a page.
+- [Check a line](https://spw.quest/read?step=act&line=~door): You are learning one mark and want a line checked against its panel's rule. step: write, act, hold, name, point, ask or grow. line: up to 400 characters. Example: step = act, line = ~door.
+- [At rest](https://spw.quest/physics?line=home%5Bhook%5D%7Bsoftware.art%7D): You want a person to see a line drawn as bodies at rest. line: one line. Example: line = home[hook]{software.art}.
+- [Canvas](https://spw.quest/canvas?line=home%5Bhook%5D%7Bsoftware.art%7D): You want a person to see a line as a force-directed canvas. line: up to 400 characters, or s: a shelf id. Answers with a redirect. Example: line = home[hook]{software.art}.
 
 ## Reference
 
-- [Marks and braces](https://spw.quest/#operators): each mark and brace pair, what it reads as, and what the runtime does with it.
+- [Marks and braces](https://spw.quest/#operators): each mark and brace, what it reads as, and what the runtime does with it.
 - [Constructs](https://spw.quest/constructs): the shapes a line takes, each with a pressed example.
-- [specimens.json](https://spw.quest/specimens.json): every specimen on the shelf, its line, where it comes from and its note, in one file.
+- [specimens.json](https://spw.quest/specimens.json): every line on the shelf, where it comes from and its note.
 - [Dated parser builds](https://spw.quest/parser/): the parser as a file to load on your own page.
 
 ## Optional
@@ -230,6 +249,24 @@ perspectives.spw: Four viewpoints on the same material — self, peer, future se
     tutor = tutor@ch2[watch]{gap}<lesson>
 
     &ch2{recall, spacing, kept, gap}
+
+attention.spw: Four papers define one word in the same slots, the year in each scene. Selection holds in all four; where they part becomes the question.
+
+    #>attention_readings
+    #:literature #!definition
+    @crux: ~"./debate.spw"
+
+    james@[clarity]{selection, focus}(1890)<attention>
+    posner@[orienting]{selection, location}(1980)<attention>
+    treisman@[binding]{selection, location}(1980)<attention>
+    duncan@[objects]{selection, objects}(1984)<attention>
+
+    settled = attention{selection, ?location}
+
+    ?["Does attention select a place, or a thing?"]{
+      ~#expect: "a cue speeds the far end of its own bar"
+      !probe{ "cue one end of a bar; time its far end against another bar" }
+    }
 
 stokes.spw: Academic seminar notes pairing open container dualities with plain geometric intuition: exterior derivative on an interior balanced against the form on its boundary.
 
@@ -381,7 +418,7 @@ ward-handoff.spw: A structured SBAR night-to-day professional handoff: stable fa
       !probe{ "confirm lab callback number on the whiteboard before night nurse signs out" }
     }
 
-syntax.spw: Joins in pairs worth comparing: company and order (no order, then an order), reach and chain (~> goes toward, -> chains into), regard and subject (@ from where, & about what); a nest; and one line beside itself with one slot turned.
+syntax.spw: Joins in pairs worth comparing: company and order (no order, then an order), reach and chain (~> goes toward, -> chains into), regard and subject (@ from where, & about what); a nest; and one line beside itself with one slot turned. In the current reader, glued arrows (draft->page, #>entry->page) keep particle, arrow, and target distinct.
 
     #>syntax_stage
     #:showcase #!syntax
@@ -465,6 +502,13 @@ crdt-lease.spw: Computational state across replicas: contrasting commutative set
       !probe{ "pause replica_a for 35s mid-write and verify storage rejects its lower epoch" }
     }
 
+garden-walk.spw: The garden line in a two-line document. The orchard adds a body inside a body.
+
+    #>garden_walk
+    #:study #!navigation
+    garden[care]{seed, water}
+    orchard[care]{soil, canopy{shade, rain}}
+
 outline.spw: A course four levels deep: terms hold units, units hold weeks, weeks hold what is read and done.
 
     #>course_outline
@@ -515,6 +559,87 @@ pantry.spw: A census of one shelf: sixteen things in company, read as a list and
       salt, sugar, yeast, honey,
       vinegar, oil, cumin, clove,
       bay, thyme, sage, dill
+    }
+
+garden.spw: Keep a reference, then change one part and compare it with the original.
+
+    #>garden_line
+    #:study #!physics
+    garden[care]{seed, water}
+
+contours.spw: Operational particles (#>, #!, #:, ~#), partial-compile selectors (concept{, .}, .], .), .>), and cross-references for expansion and reduction.
+
+    #>contour_field
+    #:lens #!focus
+    @chip: ~"./chip.spw#record"
+
+    ^concept[summary]{
+      ~#claim: "one node unfolds into parts and folds back cleanly"
+      evidence: ~"#signals"
+      target: @inference
+    }
+
+    signals{
+      ~#weight: "direct"
+      drift: 0.2
+      echo: @concept
+    }
+
+    ?inference[open]{
+      premise: ~"#concept"
+      cue: @signals
+      !check{ "compare expanded parts against the reduced summary hash" }
+    }
+
+    selectors = [ "concept", "concept{", "concept.}", "concept.]", "concept.)", "concept.>" ]
+
+part-memory.spw: A reader can reuse work from an earlier phase. The exact source stays available when a derived reading needs to be rebuilt.
+
+    #>part_memory
+    #:architecture #!memory
+    @contours: ~"./contours.spw#contour_field"
+
+    ^envelope[monotonic]{
+      ~#status: "false-positive"
+      phases = path{lex ~> parse ~> semantic ~> pragmatic}
+      evictable = true
+      lens = "part"
+    }
+
+    ^policy[budget]{
+      keep = #[focus, default, history, marks][reg=set]
+      strip_first = envelope[lex, parse]
+      link = @envelope
+    }
+
+    ^check[staleness]{
+      route = #>part_memory -> policy
+      selectors = [ "envelope{", "envelope.}", "envelope.]", "envelope.>" ]
+      !probe{ "compare remembered part hashes with PartTable.hashOf before re-parsing" }
+    }
+
+kept-encounters.spw: Two encounters can carry identical words. This example gives each one an address, so correcting the second leaves the first intact.
+
+    #>two_encounters
+    #:study #!memory
+    @garden: ~"./garden.spw#garden_line"
+    @reading: ~"./part-memory.spw#part_memory"
+
+    garden[care]{seed, water}(after_rain)<review>
+
+    ^encounter_one[kept]{
+      source = `garden[care]{seed, water}`
+      from = morning_walk
+    }
+
+    ^encounter_two[kept]{
+      source = `garden[care]{seed, water}`
+      from = after_rain
+    }
+
+    ^correction[example]{
+      target = @encounter_two
+      source = `garden[care]{seed, rain}`
     }
 
 pipeline.spw: The common data-processing pass, in order: ground the units, fix the schema, keep valid rows, compute, join, group, sum, rank, index, show, and page on. Each step wears the mark that names its job.

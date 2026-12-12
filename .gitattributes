@@ -29,3 +29,6 @@ static/engine.js        linguist-generated -diff
 static/card-engine.js   linguist-generated -diff
 static/examples.js      linguist-generated -diff
 static/shell.js         linguist-generated
+
+files/*.spw             linguist-generated -whitespace
+styles/quest.*.css      linguist-generated -whitespace
